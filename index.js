@@ -1,26 +1,26 @@
-var randomNumber1 = Math.floor(Math.random() * 6) + 1; //1-6
+const DICE_SIDES = 6;
+const diceImages = document.querySelectorAll(".dice img");
+const title = document.querySelector("h1");
 
-var randomDiceImage = "dice" + randomNumber1 + ".png"; //dice1.png - dice6.png
+const rollDie = () => Math.floor(Math.random() * DICE_SIDES) + 1;
 
-var randomImageSource1 = "images/" + randomDiceImage; //images/dice1.png - images/dice6.png
+const setDiceImage = (image, roll) => {
+  image.setAttribute("src", `images/dice${roll}.png`);
+  image.setAttribute("alt", `Dice showing ${roll}`);
+};
 
-document.querySelectorAll("img")[0].setAttribute("src", randomImageSource1)
+const getResultMessage = (playerOneRoll, playerTwoRoll) => {
+  if (playerOneRoll === playerTwoRoll) {
+    return "Draw!";
+  }
 
-var randomNumber2 = Math.floor(Math.random() *6) + 1; //1-6
+  return playerOneRoll > playerTwoRoll ? "🚩 Player 1 Wins!" : "Player 2 Wins! 🚩";
+};
 
-var randomDiceImage = "dice" + randomNumber2 + ".png"; //dice1.png - dice6.png
+const rolls = [rollDie(), rollDie()];
 
-var randomImageSource2 = "images/dice" + randomNumber2 + ".png"; //dice1.png -images/dice1.png - images/dice6.png
+rolls.forEach((roll, index) => {
+  setDiceImage(diceImages[index], roll);
+});
 
-document.querySelectorAll("img")[1].setAttribute("src", randomImageSource2)
-
-//if player 1 wins
-if (randomNumber1 > randomNumber2) {
-    document.querySelector("h1").innerHTML = "🚩 Play 1 Wins!";
-}
-else if (randomNumber1 < randomNumber2) {
-    document.querySelector("h1").innerHTML = "🚩 Play 2 Wins!";
-}
-else {
-    document.querySelector("h1").innerHTML = "🚩 Draw!";
-}
+title.textContent = getResultMessage(rolls[0], rolls[1]);
